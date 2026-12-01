@@ -5,7 +5,8 @@ Session code:
 Fingerprint:
 
 > Fill in the three lines above from `my_data/DATA.md`. Do not rename headings or table columns: a script reads the numbers.
-> Write only in the empty cells and lines. Rates as 0.85 or 85 %, money in USD as plain numbers.
+> Write only in the empty cells and lines. Rates as 0.85 or 85 %. Numbers without thousands separators, with a
+> decimal point and a normal minus sign (-44000). Give costs to at least 4 significant digits.
 
 ## AI-use declaration
 

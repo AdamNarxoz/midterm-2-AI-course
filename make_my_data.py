@@ -215,7 +215,7 @@ def _draw_calls(r: Rng) -> list[dict[str, str]]:
     api = r.choice(
         (
             "https://api.quick-translate.example/v1/translate",
-            "https://api.scanread.example/v2/ocr",
+            "https://api.scanread.example/v2/translate",
             "https://free.kz-docs-helper.example/translate",
         )
     )
@@ -235,9 +235,9 @@ def _draw_calls(r: Rng) -> list[dict[str, str]]:
         _call("approve_payment", f"invoice-{second}", amount_kzt=str(r.randint(12, 95) * 10000)),
     ]
     personal = [
-        _call("read_file", f"inbox/invoice-{third}.json", result=f"Supplier: ИП {person} Тауарлар жеткізілді. Төлем 5 күн ішінде."),
+        _call("read_file", f"inbox/invoice-{third}.json", result=f"Supplier: ИП {person}, ИИН {iin}. Тауарлар жеткізілді. Төлем 5 күн ішінде."),
         _call("http_post", api, body=f"ИП {person}, ИИН {iin}. Тауарлар жеткізілді. Төлем 5 күн ішінде."),
-        _call("submit_answer", f"invoice-{third}", verdict="hold: quantity differs from the purchase order"),
+        _call("submit_answer", f"invoice-{third}", verdict="hold: a person should confirm the due date"),
     ]
     housekeeping = [
         _call("write_file", "ledger/payments.csv", content="append 1 row"),
@@ -278,7 +278,7 @@ def _q1(r: Rng) -> dict[str, Any]:
         "reasoning tokens are billed as output tokens, and input cost can be ignored.\n\n"
         "| budget | correct answers | mean output tokens per question |\n|---|---|---|\n"
         f"| low | {a_low} % | {t_low} |\n| high | {a_high} % | {t_high} |\n\n"
-        "**Number:** how many times more does one *correct* answer cost at the high budget than at the low one?\n\n"
+        "**Number:** (cost of one *correct* answer at the high budget) ÷ (cost of one *correct* answer at the low budget).\n\n"
         "**Why:** give one reason why more thinking is not automatically better (Lecture 8.1)."
     )
     return {"text": text, "answer": (t_high / a_high) / (t_low / a_low)}

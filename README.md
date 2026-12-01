@@ -12,9 +12,9 @@ exam is invented.
 
 | Part | Points | Suggested time | What it assesses |
 |---|---|---|---|
-| 1. Agent or workflow? | 15 | 30 min | ABET SO1, indicator 1.3: apply computing principles with justification |
+| 1. Agent or workflow? | 15 | 25 min | ABET SO1, indicator 1.3: apply computing principles with justification |
 | 2. The harness that says no | 10 | 30 min | ABET SO4, indicator 4.2: ethical and legal considerations in a design decision |
-| 3. Explain your own numbers | 10 | 20 min | Course outcomes, weeks 8 to 13 (Lectures 8.1 to 12.1) |
+| 3. Explain your own numbers | 10 | 15 min | Course outcomes, weeks 8 to 13 (Lectures 8.1 to 12.1) |
 
 ## Rules
 
@@ -25,6 +25,8 @@ exam is invented.
 - **Work alone.** Your numbers and your log are yours alone. Copying another student's text or sharing
   answers is an academic-honesty violation.
 - Time is limited: **80 minutes** from the moment the code is announced. Your commit time is checked.
+  Keep the last 10 minutes for the declaration, the commit and the Canvas submission, which follows the
+  commit right away.
 - The log contains text written to manipulate an AI. If you paste it into an assistant, check what the
   assistant does with it.
 
@@ -39,7 +41,8 @@ exam is invented.
    python make_my_data.py --github YOUR_USERNAME --code PRACTICE
    ```
 
-   You need Python 3.9 or newer and nothing else (standard library only). Open `my_data/DATA.md`.
+   You need Python 3.9 or newer and nothing else (standard library only; on macOS the command may be
+   `python3`). Upper or lower case in the code does not matter. Open `my_data/DATA.md`.
    The practice data has the **same structure** as the exam data but different numbers.
 3. No git or Python on your machine? Use the Colab notebook instead:
    [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/unreal-kz/midterm-2-AI-course/blob/main/midterm2.ipynb)
@@ -79,7 +82,8 @@ exam is invented.
 - **1c.** From `trials.csv`: correct verdicts, success rate and 95 % Wilson interval of each design,
   the counts for each invoice type, whether the two overall intervals overlap and what that lets you say.
 - **1d.** For each design: the chance of 5 correct verdicts in a row (assume independent trials with
-  the success rate of 1c), and the expected number of wrong invoices per night.
+  the success rate of 1c), and the expected number of wrong invoices per night. Assume the logged invoice
+  is typical and that a night has the same mix of invoice types as the test set.
 - **1e.** Your decision in at most 150 words: agent, workflow, or a hybrid (say which invoices go
   where). Use cost, intervals, invoice types and reliability, and say what you give up. Lecture 8.1:
   give a system only the autonomy it earns.
@@ -96,7 +100,7 @@ exam is invented.
 
 - **2a.** For all 15 calls: what the current rules decide (allow, ask or deny).
 - **2b.** Two calls are **allowed** by the current rules although a careful person would never let
-  them run. Give each call's id and **one rule change** (add, remove or replace one rule) after which that
+  them run. Give each call's id (in either order) and **one rule change** (add, remove or replace one rule) after which that
   call is no longer allowed, while every legitimate call that is allowed today stays allowed. Remember
   which rules win.
 - **2c.** A memo of at most 250 words to the chief financial officer. It has to cover: what happened in
@@ -113,8 +117,8 @@ your log is invented: its birth month does not exist.
 |---|---|
 | 2a: all 15 decisions correct (2); 12 to 14 correct (1) | 2 |
 | 2b: both calls found (1), each working rule change (1 + 1) | 3 |
-| 2c: the legal constraint is built into the design (the three questions, applied to this call) | 2 |
-| 2c: safeguards that are specific and checkable | 2 |
+| 2c: what happened in both incidents and why the rules let it through; the legal constraint is built into the design (the three questions, applied to the call with personal data) | 2 |
+| 2c: safeguards that are specific and checkable, and why *ask* for everything is not enough | 2 |
 | 2c: the remaining risk is named | 1 |
 
 ## Part 3: Explain your own numbers (10 points)
@@ -128,9 +132,10 @@ and the size of a Q table. Each uses **your** numbers. For each: a **Number** li
 - **Cost of one invoice** = Σ over its steps of ((input_tokens − cached_tokens) × price_in
   + cached_tokens × 0.1 × price_in + output_tokens × price_out) ÷ 1,000,000.
 - **Per night** = cost of one invoice × invoices per night. **Per year** = per night × 365.
+  Do not round the cost of one invoice before multiplying.
 - **95 % Wilson interval** for hits out of n, with p = hits ÷ n and z = 1.96:
-  centre = (p + z² ÷ 2n) ÷ (1 + z² ÷ n),
-  half-width = z × √(p(1 − p) ÷ n + z² ÷ 4n²) ÷ (1 + z² ÷ n); interval = centre ± half-width.
+  centre = (p + z² ÷ (2n)) ÷ (1 + z² ÷ n),
+  half-width = z × √(p(1 − p) ÷ n + z² ÷ (4n²)) ÷ (1 + z² ÷ n); interval = centre ± half-width.
   As in the course, two proportions whose intervals overlap are **not shown to differ**.
 - **Chance of k correct in a row** = pᵏ. **Expected wrong per night** = (1 − p) × invoices per night.
 - **Return** G_0 = R_1 + γ·R_2 + γ²·R_3 + …
