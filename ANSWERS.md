@@ -1,7 +1,7 @@
 # Midterm 2: answers
 
-GitHub username: adamnarxoz
-Session code: pepper-36
+GitHub username: AdamNarxoz
+Session code: PEPPER-36
 Fingerprint: efaf92c6
 
 > Fill in the three lines above from `my_data/DATA.md`. Do not rename headings or table columns: a script reads the numbers.
