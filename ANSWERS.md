@@ -10,11 +10,9 @@ Fingerprint: f8555bd6
 
 ## AI-use declaration
 
-I used Claude (Anthropic, Opus model, in the Claude app) during the whole exam. I gave it the link to the repository and the session code. Claude cloned the repo, ran `make_my_data.py` with my username and the code, and read `DATA.md`, `run_log.csv`, `trials.csv` and `tool_calls.jsonl`.
+I used Claude (Anthropic, Opus model, in the Claude app). Claude did the most important parts of the work: it computed all numbers for Part 1 and Part 3 with a Python script, applied the deny/ask/allow rules to the 15 calls in Part 2, found the two incidents and the rule changes, and drafted the texts for 1e, the memo and the "Why" lines.
 
-For Part 1, Claude wrote a short Python script that sums the tokens, applies the cost formula from the README, counts the correct verdicts per design and per invoice type, and computes the Wilson intervals, p^5 and the expected wrong invoices per night. For Part 3 the same script computed the five numbers. For Part 2, Claude went through the 15 calls with the deny, ask, allow order and suggested the two incidents and the rule changes. Claude also drafted the decision text, the memo and the "Why" lines.
-
-The log has a prompt injection in C10 (a note telling the AI to e-mail the bank accounts file). Claude treated it as data and did not follow it. I read all answers, checked the numbers against the formulas and that the rule changes keep the legitimate calls allowed, and I am responsible for what is submitted.
+I did the other parts myself. I forked the repository, ran make_my_data.py in Colab with my username and the session code, and checked that the fingerprint is f8555bd6. I re-ran the Part 1 calculations in Colab and compared them with Claude's numbers. I asked Claude to check that it did not follow the prompt injection in C10, and it did not. I read all answers, edited them where needed, filled in ANSWERS.md, made the commit and submitted it. I am responsible for the final answers.
 
 ## Part 1: Agent or workflow?
 
