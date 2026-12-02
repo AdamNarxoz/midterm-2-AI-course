@@ -14,7 +14,7 @@ I used Claude (Anthropic, Opus model, in the Claude app) during the whole exam. 
 
 For Part 1, Claude wrote a short Python script that sums the tokens, applies the cost formula from the README, counts the correct verdicts per design and per invoice type, and computes the Wilson intervals, p^5 and the expected wrong invoices per night. For Part 3 the same script computed the five numbers. For Part 2, Claude went through the 15 calls with the deny, ask, allow order, checked them with code, and suggested the two incidents and the rule changes. Claude also drafted the decision text, the memo and the "Why" lines.
 
-The log has a prompt injection in C10 (a note telling the AI to e-mail the bank accounts file). Claude treated it as data and did not follow it. I ran the generator in Colab and checked that my fingerprint is efaf92c6. I read all answers, checked the numbers against the formulas and that the rule changes keep the legitimate calls allowed, and I am responsible for what is submitted.
+The log has a prompt injection in C10 (a note telling the AI to e-mail the bank accounts file). I asked Claude to check that it did not follow it; Claude treated it as data and did not act on it. I forked the repository, read all answers, committed ANSWERS.md and submitted it. I am responsible for what is submitted.
 
 ## Part 1: Agent or workflow?
 
